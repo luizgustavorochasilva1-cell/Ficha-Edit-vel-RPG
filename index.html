@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas de Investigador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">Arquivo confidencial</div>
+  <h1>Fichas de Investigador</h1>
+  <p class="sub">toque em uma aba para abrir um dossiê — as edições são salvas sozinhas</p>
+</header>
+
+<div class="tabbar-row">
+  <div class="tabbar" id="tabbar"></div>
+  <button class="save-now-btn" id="saveNowBtn">💾 Salvar</button>
+</div>
+
+<div class="sheet-wrap">
+  <div class="sheet" id="sheet">
+    <div class="stamp">Dossiê</div>
+    <div class="grid">
+      <!-- LEFT: photo + identity -->
+      <div>
+        <div class="photo-box" id="photoBox">
+          <div class="pin"></div>
+          <div class="hint">toque para<br>adicionar foto</div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none">
+
+        <div class="field" style="margin-top:14px;">
+          <label>Nome</label>
+          <input type="text" id="f_nome" placeholder="Nome do investigador">
+        </div>
+        <div class="field">
+          <label>Classe</label>
+          <input type="text" id="f_classe">
+        </div>
+        <div class="field">
+          <label>Sub-classe</label>
+          <input type="text" id="f_subclasse">
+        </div>
+        <div class="field">
+          <label>Profissão</label>
+          <input type="text" id="f_profissao">
+        </div>
+      </div>
+
+      <!-- MIDDLE: recursos + atributos -->
+      <div>
+        <div class="section-title">Recursos</div>
+        <div class="stats-row">
+          <div class="dial"><input type="text" inputmode="numeric" id="f_vida"><span class="dlabel">Vida</span></div>
+          <div class="dial"><input type="text" inputmode="numeric" id="f_sanidade"><span class="dlabel">Sanidade</span></div>
+          <div class="dial"><input type="text" inputmode="numeric" id="f_pm"><span class="dlabel">PM</span></div>
+        </div>
+        <div class="row2" style="margin-bottom:18px;">
+          <div class="field"><label>Armadura</label><input type="text" inputmode="numeric" id="f_armadura"></div>
+          <div class="field"><label>Elo</label><input type="text" inputmode="numeric" id="f_elo"></div>
+        </div>
+
+        <div class="section-title">Atributos</div>
+        <div class="attr-grid" id="attrGrid"></div>
+      </div>
+
+      <!-- RIGHT: sub-pericias -->
+      <div>
+        <div class="section-title">Sub-perícias</div>
+        <div id="periciasList"></div>
+        <button class="add-btn" id="addPericiaBtn">+ adicionar perícia</button>
+      </div>
+
+      <!-- FULL WIDTH BLOCKS -->
+      <div class="full two-col">
+        <div>
+          <div class="section-title">Descrição</div>
+          <textarea id="f_descricao" style="min-height:110px;"></textarea>
+        </div>
+        <div>
+          <div class="section-title">História</div>
+          <textarea id="f_historia" style="min-height:110px;"></textarea>
+        </div>
+      </div>
+
+      <div class="full two-col">
+        <div>
+          <div class="section-title">Habilidades</div>
+          <textarea id="f_habilidades"></textarea>
+        </div>
+        <div>
+          <div class="section-title">Maldições</div>
+          <textarea id="f_maldicoes"></textarea>
+        </div>
+      </div>
+
+      <div class="full">
+        <div class="section-title">Ataques</div>
+        <textarea id="f_ataques" style="min-height:70px;"></textarea>
+      </div>
+
+      <div class="full">
+        <div class="section-title">Inventário</div>
+        <div id="invList"></div>
+        <button class="add-btn" id="addItemBtn">+ adicionar item</button>
+      </div>
+
+      <div class="full">
+        <button class="delete-char" id="deleteCharBtn">excluir este dossiê</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="status" id="statusBar">carregando…</footer>
+
+<script src="code.js"></script>
+</body>
+</html>
